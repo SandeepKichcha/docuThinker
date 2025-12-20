@@ -1,0 +1,157 @@
+
+
+/* ===== TITLE-SLOT (minimal, safe) =====
+   Paste this at the END of Home.css so it overrides previous rules.
+   Change --title-slot-height to move only the title (no other sections).
+*/
+
+:root {
+  --title-slot-height: 260px; /* <-- adjust this to move title up/down */
+}
+
+/* the slot reserves vertical space and centers the title within it */
+.title-slot {
+  height: var(--title-slot-height);
+  display: flex;
+  align-items: center;      /* vertical centering inside the slot */
+  justify-content: center;  /* horizontal centering */
+  width: 100%;
+  box-sizing: border-box;
+  pointer-events: none;     /* ensure typewriter/links below still clickable */
+}
+
+/* target only the title itself */
+.title-slot .hero-title {
+  margin: 0;
+  pointer-events: auto;
+  text-align: center;
+  font-family: 'Playfair Display', serif; /* retains masthead look */
+  font-weight: 900;
+  line-height: 1.02;
+  color: #ffffff;
+  text-transform: uppercase;
+  font-size: 56px; /* adjust if needed */
+  letter-spacing: 1px;
+}
+
+/* keep the typewriter color */
+.title-slot .typewriter-rotate {
+  color: var(--accent);
+  border-right: 3px solid var(--accent);
+  padding-right: 4px;
+}
+
+/* small responsive tweak: reduce slot height & title size on small screens */
+@media (max-width: 768px) {
+  :root { --title-slot-height: 160px; }
+  .title-slot .hero-title { font-size: 34px; }
+}
+
+
+
+
+/* phones (less space) */
+@media (max-width: 600px) {
+    .date-time-display {
+        top: 6px;
+        left: 8px;
+        font-size: 10px;
+        padding: 3px 6px;
+        border-radius: 4px;
+    }
+}
+
+/* very small screens */
+@media (max-width: 380px) {
+    .date-time-display {
+        font-size: 9px;
+        padding: 2px 5px;
+        top: 6px;
+        left: 6px;
+    }
+}
+
+/* ================================
+   MOVE SIGN IN / SIGN OUT TO TOP RIGHT
+   AND MAKE RESPONSIVE
+   ================================ */
+
+.auth-buttons {
+    position: fixed !important;
+    /* stays in top-right even when scrolling */
+    top: 22px;
+    right: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    z-index: 99999;
+}
+
+
+.auth-btn {
+    padding: 8px 14px;
+    font-size: clamp(12px, 1.4vw, 15px);
+    /* responsive text */
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    white-space: nowrap;
+    backdrop-filter: blur(5px);
+    transition: 0.2s;
+}
+
+.auth-btn.sign-up {
+    background: var(--button);
+    color: #042022;
+    border: none;
+    font-weight: 700;
+}
+
+/* Medium screens (tablets) */
+@media (max-width: 1024px) {
+    .auth-buttons{
+        top: 10px;
+        right: 10px;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    .auth-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+}
+
+/* Small screens (mobiles) */
+@media (max-width: 720px) {
+    .auth-buttons {
+        top: 8px;
+        right: 8px;
+        gap: 6px;
+        font-size: 12px;
+
+    }
+
+    .auth-btn {
+        padding: 6px 8px;
+        font-size: 12px;
+    }
+}
+
+/* Very small phones */
+@media (max-width: 420px) {
+    .auth-buttons {
+        top: 6px;
+        right: 6px;
+        gap: 4px;
+    }
+
+    .auth-btn {
+        padding: 4px 6px;
+        font-size: 11px;
+    }
+}
+
+
+
